@@ -27,3 +27,50 @@ document.querySelectorAll('.footer-links').forEach(footer => {
     footer.appendChild(link);
   }
 });
+// WiederSchick - Verkaufte Artikel
+
+const soldOut = [
+  "louis-vuitton-cannes.html",
+  "louis-vuitton-lvacation-strandtuch.html",
+  "gucci-herz-bi-fold-wallet.html",
+  "akris-ai-black-leather-medium-shoulder-bag.html",
+  "gucci-flames-sneaker-groesse-44.html"
+];
+
+function markSoldOut(area) {
+  const label = document.createElement("div");
+  label.textContent = "SOLD OUT – VERKAUFT";
+  label.style.cssText =
+    "background:#a00000;color:white;" +
+    "padding:12px;text-align:center;" +
+    "font-weight:bold;letter-spacing:2px;" +
+    "border-radius:5px;margin:10px 0;";
+
+  const heading = area.querySelector("h1,h3");
+  if (heading) heading.after(label);
+  else area.prepend(label);
+
+  area.querySelectorAll("a.btn").forEach(link => {
+    if (link.textContent.includes("Kaufen") ||
+        link.href.includes("wa.me")) {
+      link.remove();
+    }
+  });
+}
+
+document.querySelectorAll(".product-card").forEach(card => {
+  const image = card.querySelector("img");
+  const target = image?.getAttribute("onclick") || "";
+
+  if (soldOut.some(file => target.includes(file))) {
+    markSoldOut(card);
+    image.style.filter = "grayscale(100%)";
+  }
+});
+
+const currentPage = location.pathname.split("/").pop();
+
+if (soldOut.includes(currentPage)) {
+  const content = document.querySelector("main");
+  if (content) markSoldOut(content);
+}
