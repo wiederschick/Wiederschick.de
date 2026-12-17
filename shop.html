@@ -38,6 +38,50 @@
   </div>
 </nav>
 
+<style>
+.ws-laufband {
+  overflow: hidden;
+  background: #050505;
+  border-top: 1px solid #d7ad5c;
+  border-bottom: 1px solid #d7ad5c;
+  padding: 14px 0;
+}
+.ws-laufband a {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  color: #d7ad5c;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+  animation: ws-scroll 18s linear infinite;
+}
+@keyframes ws-scroll {
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
+}
+.ws-laufband:hover a,
+.ws-laufband:focus-within a {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-laufband a {
+    animation: none;
+    white-space: normal;
+    width: auto;
+    text-align: center;
+  }
+}
+</style>
+
+<div class="ws-laufband">
+  <a href="https://www.vinted.de/member/3185275210-neubi1959"
+     target="_blank" rel="noopener noreferrer">
+    ✦ AKTUELLE ANGEBOTE &amp; TAGESPREISE AUF VINTED ✦ JETZT ENTDECKEN UND SHOPPEN ✦
+  </a>
+</div>
+
+
 <div class="page-head">
   <div class="container">
     <div class="class-kicker">WiederSchick Shop</div>
