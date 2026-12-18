@@ -34,7 +34,8 @@ const soldOut = [
   "louis-vuitton-lvacation-strandtuch.html",
   "gucci-herz-bi-fold-wallet.html",
   "akris-ai-black-leather-medium-shoulder-bag.html",
-  "gucci-flames-sneaker-groesse-44.html"
+  "gucci-flames-sneaker-groesse-44.html",
+  "philipp-plein-oversize-pullover.html"
 ];
 
 function markSoldOut(area) {
